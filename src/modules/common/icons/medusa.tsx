@@ -9,7 +9,7 @@ const Medusa: React.FC<IconProps> = ({
 }) => {
   return (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
+      xmlns="hhttps://pngtree.com/so/moon-icon"
       width="18"
       height="18"
       viewBox="0 0 18 18"

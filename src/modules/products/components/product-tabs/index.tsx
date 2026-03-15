@@ -1,35 +1,31 @@
 "use client"
 
-import Back from "@modules/common/icons/back"
-import FastDelivery from "@modules/common/icons/fast-delivery"
-import Refresh from "@modules/common/icons/refresh"
-
 import Accordion from "./accordion"
 import { HttpTypes } from "@medusajs/types"
 
-type ProductTabsProps = {
+interface ProductTabsProps {
   product: HttpTypes.StoreProduct
 }
 
 const ProductTabs = ({ product }: ProductTabsProps) => {
   const tabs = [
     {
-      label: "Product Information",
+      label: "Medidas e Materiais",
       component: <ProductInfoTab product={product} />,
-    },
-    {
-      label: "Shipping & Returns",
-      component: <ShippingInfoTab />,
     },
   ]
 
   return (
-    <div className="w-full">
+    // Adicionei ml-4 lg:ml-8 para alinhar com ProductInfo
+    <div className="w-full ml-4 lg:ml-8">
       <Accordion type="multiple">
-        {tabs.map((tab, i) => (
+        {tabs.map((tab) => (
           <Accordion.Item
-            key={i}
-            title={tab.label}
+            key={tab.label}
+            title={
+              // Título da aba em marrom e negrito
+              <span className="font-bold text-[#b89377]">{tab.label}</span>
+            }
             headingSize="medium"
             value={tab.label}
           >
@@ -42,80 +38,36 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
 }
 
 const ProductInfoTab = ({ product }: ProductTabsProps) => {
+  const { material, weight, length, width, height } = product
+
   return (
-    <div className="text-small-regular py-8">
+    <div className="text-sm py-8 text-black">
       <div className="grid grid-cols-2 gap-x-8">
         <div className="flex flex-col gap-y-4">
-          <div>
-            <span className="font-semibold">Material</span>
-            <p>{product.material ? product.material : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">Country of origin</span>
-            <p>{product.origin_country ? product.origin_country : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">Type</span>
-            <p>{product.type ? product.type.value : "-"}</p>
-          </div>
+          <InfoRow label="Material" value={material} />
         </div>
         <div className="flex flex-col gap-y-4">
-          <div>
-            <span className="font-semibold">Weight</span>
-            <p>{product.weight ? `${product.weight} g` : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">Dimensions</span>
-            <p>
-              {product.length && product.width && product.height
-                ? `${product.length}L x ${product.width}W x ${product.height}H`
-                : "-"}
-            </p>
-          </div>
+          <InfoRow label="Peso" value={weight ? `${weight} g` : undefined} />
+          <InfoRow
+            label="Dimensões"
+            value={
+              length && width && height
+                ? `${length}L x ${width}W x ${height}H`
+                : undefined
+            }
+          />
         </div>
       </div>
     </div>
   )
 }
 
-const ShippingInfoTab = () => {
-  return (
-    <div className="text-small-regular py-8">
-      <div className="grid grid-cols-1 gap-y-8">
-        <div className="flex items-start gap-x-2">
-          <FastDelivery />
-          <div>
-            <span className="font-semibold">Fast delivery</span>
-            <p className="max-w-sm">
-              Your package will arrive in 3-5 business days at your pick up
-              location or in the comfort of your home.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-start gap-x-2">
-          <Refresh />
-          <div>
-            <span className="font-semibold">Simple exchanges</span>
-            <p className="max-w-sm">
-              Is the fit not quite right? No worries - we&apos;ll exchange your
-              product for a new one.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-start gap-x-2">
-          <Back />
-          <div>
-            <span className="font-semibold">Easy returns</span>
-            <p className="max-w-sm">
-              Just return your product and we&apos;ll refund your money. No
-              questions asked – we&apos;ll do our best to make sure your return
-              is hassle-free.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
+// Labels em marrom, valores em preto
+const InfoRow = ({ label, value }: { label: string; value?: string }) => (
+  <div>
+    <span className="font-semibold text-[#b89377]">{label}</span>
+    <p className="text-black">{value ?? "-"}</p>
+  </div>
+)
 
 export default ProductTabs

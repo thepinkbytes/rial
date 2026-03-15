@@ -1,12 +1,6 @@
 "use client"
 
-import {
-  Listbox,
-  ListboxButton,
-  ListboxOption,
-  ListboxOptions,
-  Transition,
-} from "@headlessui/react"
+import { Listbox, ListboxOptions, ListboxOption, Transition } from "@headlessui/react"
 import { Fragment, useEffect, useMemo, useState } from "react"
 import ReactCountryFlag from "react-country-flag"
 
@@ -34,7 +28,6 @@ const CountrySelect = ({ toggleState, regions }: CountrySelectProps) => {
 
   const { countryCode } = useParams()
   const currentPath = usePathname().split(`/${countryCode}`)[1]
-
   const { state, close } = toggleState
 
   const options = useMemo(() => {
@@ -64,6 +57,7 @@ const CountrySelect = ({ toggleState, regions }: CountrySelectProps) => {
 
   return (
     <div>
+      {/* Listbox mantido apenas para estrutura, mas não renderiza botão */}
       <Listbox
         as="span"
         onChange={handleChange}
@@ -73,57 +67,20 @@ const CountrySelect = ({ toggleState, regions }: CountrySelectProps) => {
             : undefined
         }
       >
-        <ListboxButton className="py-1 w-full">
-          <div className="txt-compact-small flex items-start gap-x-2">
-            <span>Shipping to:</span>
-            {current && (
-              <span className="txt-compact-small flex items-center gap-x-2">
-                {/* @ts-ignore */}
-                <ReactCountryFlag
-                  svg
-                  style={{
-                    width: "16px",
-                    height: "16px",
-                  }}
-                  countryCode={current.country ?? ""}
-                />
-                {current.label}
-              </span>
-            )}
-          </div>
-        </ListboxButton>
-        <div className="flex relative w-full min-w-[320px]">
-          <Transition
-            show={state}
-            as={Fragment}
-            leave="transition ease-in duration-150"
-            leaveFrom="opacity-100"
-            leaveTo="opacity-0"
-          >
-            <ListboxOptions
-              className="absolute -bottom-[calc(100%-36px)] left-0 xsmall:left-auto xsmall:right-0 max-h-[442px] overflow-y-scroll z-[900] bg-white drop-shadow-md text-small-regular uppercase text-black no-scrollbar rounded-rounded w-full"
-              static
-            >
-              {options?.map((o, index) => {
-                return (
-                  <ListboxOption
-                    key={index}
-                    value={o}
-                    className="py-2 hover:bg-gray-200 px-3 cursor-pointer flex items-center gap-x-2"
-                  >
-                    {/* @ts-ignore */}
-                    <ReactCountryFlag
-                      svg
-                      style={{
-                        width: "16px",
-                        height: "16px",
-                      }}
-                      countryCode={o?.country ?? ""}
-                    />{" "}
-                    {o?.label}
-                  </ListboxOption>
-                )
-              })}
+        <div className="hidden">
+          <Transition as={Fragment}>
+            <ListboxOptions static>
+              {options?.map((o, index) => (
+                <ListboxOption key={index} value={o} className="hidden">
+                  {/* @ts-ignore */}
+                  <ReactCountryFlag
+                    svg
+                    style={{ width: "16px", height: "16px" }}
+                    countryCode={o?.country ?? ""}
+                  />{" "}
+                  {o?.label}
+                </ListboxOption>
+              ))}
             </ListboxOptions>
           </Transition>
         </div>

@@ -11,8 +11,8 @@ import { listRegions } from "@lib/data/regions"
 import { retrieveCustomer } from "@lib/data/customer"
 
 export const metadata: Metadata = {
-  title: "Profile",
-  description: "View and edit your Medusa Store profile.",
+  title: "Perfil",
+  description: "Visualize e edite seu perfil na Rizzieri Alberti.",
 }
 
 export default async function Profile() {
@@ -28,9 +28,9 @@ export default async function Profile() {
       <div className="mb-8 flex flex-col gap-y-4">
         <h1 className="text-2xl-semi">Profile</h1>
         <p className="text-base-regular">
-          View and update your profile information, including your name, email,
-          and phone number. You can also update your billing address, or change
-          your password.
+          Visualize e atualize suas informações de perfil, incluindo seu nome, email,
+          e número de telefone. Você também pode atualizar seu endereço ou alterar
+          sua senha.
         </p>
       </div>
       <div className="flex flex-col gap-y-8 w-full">

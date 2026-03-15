@@ -1,155 +1,137 @@
-import { listCategories } from "@lib/data/categories"
-import { listCollections } from "@lib/data/collections"
-import { Text, clx } from "@medusajs/ui"
-
+import { Text } from "@medusajs/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import MedusaCTA from "@modules/layout/components/medusa-cta"
 
-export default async function Footer() {
-  const { collections } = await listCollections({
-    fields: "*products",
-  })
-  const productCategories = await listCategories()
-
+export default function Footer() {
   return (
-    <footer className="border-t border-ui-border-base w-full">
-      <div className="content-container flex flex-col w-full">
-        <div className="flex flex-col gap-y-6 xsmall:flex-row items-start justify-between py-40">
-          <div>
-            <LocalizedClientLink
-              href="/"
-              className="txt-compact-xlarge-plus text-ui-fg-subtle hover:text-ui-fg-base uppercase"
-            >
-              Medusa Store
-            </LocalizedClientLink>
+    <footer className="bg-white border-t border-[#e5dfd6] text-neutral-700">
+      <div className="content-container max-w-7xl mx-auto py-8">
+
+        {/* TOP ROW */}
+        <div className="flex flex-col md:flex-row justify-between items-start gap-6 md:gap-12">
+          
+          {/* BRAND / LOGO */}
+          <div className="flex-1 md:flex-none md:w-48">
+            <img
+              src="/logo-footer-placeholder.svg"
+              alt="Rizzieri Alberti"
+              className="h-24 mb-2"
+            />
           </div>
-          <div className="text-small-regular gap-10 md:gap-x-16 grid grid-cols-2 sm:grid-cols-3">
-            {productCategories && productCategories?.length > 0 && (
-              <div className="flex flex-col gap-y-2">
-                <span className="txt-small-plus txt-ui-fg-base">
-                  Categories
-                </span>
-                <ul
-                  className="grid grid-cols-1 gap-2"
-                  data-testid="footer-categories"
-                >
-                  {productCategories?.slice(0, 6).map((c) => {
-                    if (c.parent_category) {
-                      return
-                    }
 
-                    const children =
-                      c.category_children?.map((child) => ({
-                        name: child.name,
-                        handle: child.handle,
-                        id: child.id,
-                      })) || null
+          {/* LINKS GROUP */}
+          <div className="flex flex-1 justify-end gap-6 md:gap-8 flex-wrap">
 
-                    return (
-                      <li
-                        className="flex flex-col gap-2 text-ui-fg-subtle txt-small"
-                        key={c.id}
-                      >
-                        <LocalizedClientLink
-                          className={clx(
-                            "hover:text-ui-fg-base",
-                            children && "txt-small-plus"
-                          )}
-                          href={`/categories/${c.handle}`}
-                          data-testid="category-link"
-                        >
-                          {c.name}
-                        </LocalizedClientLink>
-                        {children && (
-                          <ul className="grid grid-cols-1 ml-3 gap-2">
-                            {children &&
-                              children.map((child) => (
-                                <li key={child.id}>
-                                  <LocalizedClientLink
-                                    className="hover:text-ui-fg-base"
-                                    href={`/categories/${child.handle}`}
-                                    data-testid="category-link"
-                                  >
-                                    {child.name}
-                                  </LocalizedClientLink>
-                                </li>
-                              ))}
-                          </ul>
-                        )}
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            )}
-            {collections && collections.length > 0 && (
-              <div className="flex flex-col gap-y-2">
-                <span className="txt-small-plus txt-ui-fg-base">
-                  Collections
-                </span>
-                <ul
-                  className={clx(
-                    "grid grid-cols-1 gap-2 text-ui-fg-subtle txt-small",
-                    {
-                      "grid-cols-2": (collections?.length || 0) > 3,
-                    }
-                  )}
-                >
-                  {collections?.slice(0, 6).map((c) => (
-                    <li key={c.id}>
-                      <LocalizedClientLink
-                        className="hover:text-ui-fg-base"
-                        href={`/collections/${c.handle}`}
-                      >
-                        {c.title}
-                      </LocalizedClientLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            <div className="flex flex-col gap-y-2">
-              <span className="txt-small-plus txt-ui-fg-base">Medusa</span>
-              <ul className="grid grid-cols-1 gap-y-2 text-ui-fg-subtle txt-small">
+            {/* Institucional */}
+            <div className="flex flex-col items-center">
+              <h3 className="text-xs uppercase tracking-[0.3em] text-[#b89377] font-serif font-bold mb-1 text-center">
+                Institucional
+              </h3>
+              <ul className="flex flex-col gap-1 text-sm text-center">
                 <li>
-                  <a
-                    href="https://github.com/medusajs"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ui-fg-base"
-                  >
-                    GitHub
-                  </a>
+                  <LocalizedClientLink className="hover:text-[#b89377] transition-colors" href="/about">
+                    Quem somos
+                  </LocalizedClientLink>
                 </li>
                 <li>
-                  <a
-                    href="https://docs.medusajs.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ui-fg-base"
-                  >
-                    Documentation
-                  </a>
+                  <LocalizedClientLink className="hover:text-[#b89377] transition-colors" href="/angelina-scussel">
+                    Angelina Scussel
+                  </LocalizedClientLink>
                 </li>
                 <li>
-                  <a
-                    href="https://github.com/medusajs/nextjs-starter-medusa"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ui-fg-base"
-                  >
-                    Source code
-                  </a>
+                  <LocalizedClientLink className="hover:text-[#b89377] transition-colors" href="/contact">
+                    Contato
+                  </LocalizedClientLink>
                 </li>
               </ul>
             </div>
+
+            {/* Coleções */}
+            <div className="flex flex-col items-center">
+              <h3 className="text-xs uppercase tracking-[0.3em] text-[#b89377] font-serif font-bold mb-1 text-center">
+                Coleções
+              </h3>
+              <ul className="flex flex-col gap-1 text-sm text-center">
+                <li>
+                  <LocalizedClientLink className="hover:text-[#b89377] transition-colors" href="/collections/grosfillex">
+                    Grosfillex
+                  </LocalizedClientLink>
+                </li>
+                <li>
+                  <LocalizedClientLink className="hover:text-[#b89377] transition-colors" href="/collections/realgems">
+                    Realgems
+                  </LocalizedClientLink>
+                </li>
+                <li>
+                  <LocalizedClientLink className="hover:text-[#b89377] transition-colors" href="/collections/simmons">
+                    Simmons
+                  </LocalizedClientLink>
+                </li>
+              </ul>
+            </div>
+
+            {/* Ajuda */}
+            <div className="flex flex-col items-center">
+              <h3 className="text-xs uppercase tracking-[0.3em] text-[#b89377] font-serif font-bold mb-1 text-center">
+                Ajuda
+              </h3>
+              <ul className="flex flex-col gap-1 text-sm text-center">
+                <li>
+                  <LocalizedClientLink className="hover:text-[#b89377] transition-colors" href="/shipping">
+                    Entregas
+                  </LocalizedClientLink>
+                </li>
+                <li>
+                  <LocalizedClientLink className="hover:text-[#b89377] transition-colors" href="/returns">
+                    Trocas & Devoluções
+                  </LocalizedClientLink>
+                </li>
+                <li>
+                  <LocalizedClientLink className="hover:text-[#b89377] transition-colors" href="/faq">
+                    FAQ
+                  </LocalizedClientLink>
+                </li>
+              </ul>
+            </div>
+
           </div>
         </div>
-        <div className="flex w-full mb-16 justify-between text-ui-fg-muted">
-          <Text className="txt-compact-small">
-            © {new Date().getFullYear()} Medusa Store. All rights reserved.
+
+        {/* BOTTOM ROW */}
+        <div className="mt-6 pt-4 border-t border-[#b89377] flex flex-col md:flex-row justify-end items-center gap-4">
+          
+          {/* COPYRIGHT */}
+          <Text className="text-xs text-neutral-600 tracking-wide font-serif text-left">
+            © {new Date().getFullYear()} Rizzieri Alberti. Todos os direitos reservados.
           </Text>
-          <MedusaCTA />
+
+          {/* REDES SOCIAIS */}
+          <div className="flex gap-4 md:gap-6">
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="text-neutral-600 hover:text-[#b89377] transition-colors"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37a4 4 0 1 1-7.74 1.26" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="text-neutral-600 hover:text-[#b89377] transition-colors"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+          </div>
+
         </div>
       </div>
     </footer>

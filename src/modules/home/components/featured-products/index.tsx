@@ -8,9 +8,15 @@ export default async function FeaturedProducts({
   collections: HttpTypes.StoreCollection[]
   region: HttpTypes.StoreRegion
 }) {
-  return collections.map((collection) => (
+  if (!collections || collections.length === 0) return null
+
+  // Escolhe uma coleção aleatória
+  const randomIndex = Math.floor(Math.random() * collections.length)
+  const collection = collections[randomIndex]
+
+  return (
     <li key={collection.id}>
       <ProductRail collection={collection} region={region} />
     </li>
-  ))
+  )
 }
